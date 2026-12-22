@@ -8,8 +8,10 @@ set -x # echo commands
 PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/opt/bison/bin:$PATH"
 export PATH
 
-LLVM_VERSION=23.1.3
-MESA_VERSION=26.2.6
+MESA_VERSION=26.2.7
+MESA_SHA256=04294f75d22e9f61cd1e050206bc48b3d39366e788f1803a3368e3d5a872ce18
+LLVM_VERSION=23.1.8
+LLVM_SHA256=3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
 
 MESA_ARCH=arm64
 TARGET_ARCH=arm64
@@ -17,11 +19,11 @@ LLVM_TARGETS_TO_BUILD=AArch64
 TARGET_ARCH_NAME=aarch64
 
 wget -c -nv https://archive.mesa3d.org/mesa-${MESA_VERSION}.tar.xz
-echo "b9436b3e1a8be76fbd4823dc884f90596ab7c6ac5e1867a305e66ffccfb31a92 mesa-${MESA_VERSION}.tar.xz" | sha256sum -c
+echo "${MESA_SHA256} mesa-${MESA_VERSION}.tar.xz" | sha256sum -c
 tar -xJf mesa-${MESA_VERSION}.tar.xz
 
 wget -c -nv https://github.com/llvm/llvm-project/releases/download/llvmorg-${LLVM_VERSION}/llvm-project-${LLVM_VERSION}.src.tar.xz
-echo "c44186a7762ed28954be72e5ff6df9808e0779d4f1bf014ecc4e7e211d31ee34 llvm-project-${LLVM_VERSION}.src.tar.xz" | sha256sum -c
+echo "${LLVM_SHA256} llvm-project-${LLVM_VERSION}.src.tar.xz" | sha256sum -c
 tar -xJf llvm-project-${LLVM_VERSION}.src.tar.xz
 
 (
@@ -84,6 +86,7 @@ tar -xJf llvm-project-${LLVM_VERSION}.src.tar.xz
     rm -rf mesa.src
     mv mesa-${MESA_VERSION} mesa.src
     mkdir -p mesa.src/subprojects/llvm && cp meson.llvm.build mesa.src/subprojects/llvm/meson.build
+    sed -i "s/LLVM_VERSION/${LLVM_VERSION}/" mesa.src/subprojects/llvm/meson.build
 
     meson setup \
           mesa.build-${MESA_ARCH} \

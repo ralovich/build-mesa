@@ -8,8 +8,8 @@ set -x # echo commands
 PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:/opt/homebrew/opt/bison/bin:$PATH"
 export PATH
 
-MESA_VERSION=26.2.7
-MESA_SHA256=04294f75d22e9f61cd1e050206bc48b3d39366e788f1803a3368e3d5a872ce18
+MESA_VERSION=26.2.8
+MESA_SHA256=58878dbad3a4bf7ec29639f5db8e2905631a52169729282a2f2614adf3cecbcf
 LLVM_VERSION=23.1.8
 LLVM_SHA256=3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
 
@@ -86,7 +86,7 @@ tar -xJf llvm-project-${LLVM_VERSION}.src.tar.xz
     rm -rf mesa.src
     mv mesa-${MESA_VERSION} mesa.src
     mkdir -p mesa.src/subprojects/llvm && cp meson.llvm.build mesa.src/subprojects/llvm/meson.build
-    sed -i '' 's/LLVM_VERSION/'"${LLVM_VERSION}"'/' mesa.src/subprojects/llvm/meson.build
+    sed -i '' "s/LLVM_VERSION/${LLVM_VERSION}/" mesa.src/subprojects/llvm/meson.build
 
     meson setup \
           mesa.build-${MESA_ARCH} \

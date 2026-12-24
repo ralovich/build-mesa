@@ -86,7 +86,7 @@ tar -xJf llvm-project-${LLVM_VERSION}.src.tar.xz
     rm -rf mesa.src
     mv mesa-${MESA_VERSION} mesa.src
     mkdir -p mesa.src/subprojects/llvm && cp meson.llvm.build mesa.src/subprojects/llvm/meson.build
-    sed -i "s/LLVM_VERSION/${LLVM_VERSION}/" mesa.src/subprojects/llvm/meson.build
+    sed -i '' "s/LLVM_VERSION/${LLVM_VERSION}/" mesa.src/subprojects/llvm/meson.build
 
     meson setup \
           mesa.build-${MESA_ARCH} \
